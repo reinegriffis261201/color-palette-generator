@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Color Palette Generator — create harmonious 5-color palettes, lock the colors you love, copy hex codes and export CSS. Everything runs in your browser.">
+  <title>Color Palette Generator — Find colors that go together</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">🎨 Design · No account needed</span>
+      <h1>Color Palette <span>Generator</span></h1>
+      <p>Generate a harmonious 5-color palette in one click, lock the colors you love, and copy the hex codes. <br><em>Tạo bảng màu 5 màu hài hòa, khóa màu ưng ý, copy mã hex dùng ngay.</em></p>
+      <div class="stats">
+        <div class="stat"><b id="statPalettes">0</b><span>palettes generated</span></div>
+        <div class="stat"><b id="statLast">—</b><span>last palette</span></div>
+        <div class="stat"><b id="statSaved">0</b><span>saved palettes</span></div>
+        <div class="stat"><b id="statMode">Random</b><span>harmony mode</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Your palette</h2>
+        <div class="palette" id="paletteStrip" aria-live="polite"></div>
+        <p class="muted" id="paletteHexes">—</p>
+        <div class="controls">
+          <div class="field">
+            <label for="modeSelect">Harmony mode</label>
+            <select id="modeSelect">
+              <option value="random">Random</option>
+              <option value="analogous">Analogous — neighbours on the wheel</option>
+              <option value="monochromatic">Monochromatic — one hue, many shades</option>
+              <option value="complementary">Complementary — opposites attract</option>
+              <option value="triadic">Triadic — three evenly spaced hues</option>
+              <option value="pastel">Pastel — soft and light</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="baseColor">Base color</label>
+            <input type="color" id="baseColor" value="#2b4acb">
+            <p class="muted" id="baseNote">Used as the starting hue for Analogous, Monochromatic, Complementary and Triadic.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="generateBtn" type="button">🎲 Generate palette</button>
+          <button class="btn" id="saveBtn" type="button">💾 Save palette</button>
+          <button class="btn" id="copyPaletteBtn" type="button">📋 Copy hex list</button>
+          <button class="btn" id="copyCssBtn" type="button">🧩 Copy as CSS</button>
+        </div>
+        <p class="muted">Tip: press <b>Space</b> to generate a new palette. Click a swatch to copy its hex code; click the lock to keep that color in the next palette.</p>
+      </section>
+
+      <section class="card">
+        <h2>Quick palettes</h2>
+        <p class="muted">Tap one to load it as your current palette.</p>
+        <div class="presets" id="presetList"></div>
+      </section>
+
+      <section class="card">
+        <h2>Saved palettes</h2>
+        <ul class="history" id="historyList">
+          <li class="muted">Nothing saved yet — your last 5 saved palettes will show up here.</li>
+        </ul>
+        <button class="btn small" id="clearHistoryBtn" type="button">Clear saved palettes</button>
+      </section>
+
+      <section class="card">
+        <h2>Good to know</h2>
+        <ul class="tips">
+          <li>Analogous palettes use hues close together on the color wheel, so they feel calm and cohesive — good for backgrounds and cards.</li>
+          <li>Complementary palettes pair a hue with its opposite, so they have strong contrast — good for a call-to-action button against a background.</li>
+          <li>Monochromatic palettes use one hue at different lightness levels, so they always match — good when you want one brand color, many shades.</li>
+          <li>For readable text, pair a very light color with a very dark one from the same palette, and check the contrast before shipping.</li>
+          <li>Everything is generated on your device — no network, no account, nothing leaves your browser.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>All palettes are generated locally in this browser — nothing is uploaded, saved, or sent anywhere. No account, no API key.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
